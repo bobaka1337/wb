@@ -2763,7 +2763,7 @@ class WildberriesParser:
                             for xpath in xpath_selectors:
                                 try:
                                     all_elements = self.driver.find_elements(By.XPATH, xpath)
-                                    for elem in all_elements[:30]:  # Ограничиваем количество элементов
+                                    for elem in all_elements[:5]:  # Ограничиваем количество элементов
                                         try:
                                             elem_text = elem.text.strip()
                                             # Ищем паттерны типа "4.5 из 5", "4,5", "★ 4.5"
@@ -3092,7 +3092,7 @@ class WildberriesParser:
                             # Ищем в скрытых элементах
                             hidden_elements = self.driver.find_elements(By.CSS_SELECTOR, 
                                 "[style*='display: none'], [style*='display:none'], [hidden], [aria-hidden='true']")
-                            for elem in hidden_elements[:30]:  # Ограничиваем количество
+                            for elem in hidden_elements[:5]:  # Ограничиваем количество
                                 try:
                                     elem_text = elem.text or elem.get_attribute("data-rating") or elem.get_attribute("data-value") or ""
                                     if elem_text:
@@ -3755,7 +3755,7 @@ class WildberriesParser:
                         for xpath in xpath_selectors:
                             try:
                                 all_elements = self.driver.find_elements(By.XPATH, xpath)
-                                for elem in all_elements[:30]:  # Ограничиваем количество элементов
+                                for elem in all_elements[:5]:  # Ограничиваем количество элементов
                                     try:
                                         elem_text = elem.text.strip()
                                         # Ищем паттерны типа "123 отзывов", "123 reviews"
@@ -4137,7 +4137,7 @@ class WildberriesParser:
             
             # Обработка рейтинга - сохраняем без округления, с запятой или целое
             rating = p.get("rating")
-            print(f"    DEBUG: Рейтинг для товара '{name[:30]}...': {rating} (тип: {type(rating)})")
+            print(f"    DEBUG: Рейтинг для товара '{name[:5]}...': {rating} (тип: {type(rating)})")
             if rating is not None:
                 # Преобразуем в float для точности
                 try:

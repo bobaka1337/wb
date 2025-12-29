@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import json
+import re
+
 from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment
+
 
 def save_to_xlsx(products, filename="wb_catalog.xlsx"):
     """Сохранение товаров в Excel"""
@@ -58,7 +63,7 @@ def save_to_xlsx(products, filename="wb_catalog.xlsx"):
         
         # Обработка рейтинга - сохраняем без округления, с запятой или целое
         rating = p.get("rating")
-        print(f"    DEBUG: Рейтинг для товара '{name[:30]}...': {rating} (тип: {type(rating)})")
+        print(f"    DEBUG: Рейтинг для товара '{name[:5]}...': {rating} (тип: {type(rating)})")
         if rating is not None:
             # Преобразуем в float для точности
             try:
